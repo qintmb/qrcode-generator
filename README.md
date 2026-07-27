@@ -1,35 +1,47 @@
-# QR Code Generator
+<p align="center">
+  <img src="preview.png" alt="QR Code Generator Preview" width="500">
+</p>
 
-CLI tool to generate QR codes from URLs or text directly from your terminal. Built with Python + `qrcode[pil]`.
+<h1 align="center">QR Code Generator</h1>
 
-## Features
+<p align="center">
+  <strong>Generate QR codes from URLs or text — right from your terminal.</strong>
+  <br>
+  Built with Python &middot; <code>qrcode[pil]</code> &middot; <code>uv</code>
+</p>
 
-- Generate QR from any URL or free text
-- Overlay logo/image at center (supports PNG, JPG, SVG)
-- High error correction (H) for reliable scanning with overlay
-- Customizable QR and background colors
-- Auto-open generated QR after creation
-- Interactive mode (run without arguments)
-- CLI mode (pass arguments directly)
+<p align="center">
+  <img src="https://img.shields.io/badge/python-≥3.11-blue" alt="Python ≥3.11">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
+</p>
 
-## Requirements
+---
 
-- Python >= 3.11
-- [uv](https://docs.astral.sh/uv/) as package manager
+## ✨ Features
 
-## Installation
+- **Any data** — URL or free text
+- **Logo overlay** — center a logo/image (PNG, JPG, SVG)
+- **Color pick** — custom QR & background colors
+- **High error correction** — stays scannable with overlay
+- **Auto-open** — opens result file after generation
+- **Interactive & CLI** — run with or without arguments
+
+## 📦 Requirements
+
+- Python ≥ 3.11
+- [uv](https://docs.astral.sh/uv/) package manager
+
+## ⚙️ Installation
 
 ```bash
 uv sync
 ```
 
-This installs all dependencies (including `qrcode[pil]` and `cairosvg` for SVG support).
+Installs all dependencies — `qrcode[pil]`, `cairosvg` (SVG support), etc.
 
-## Usage
+## 🚀 Usage
 
 ### Interactive Mode
-
-Run without arguments, enter data and colors manually:
 
 ```bash
 uv run generate.py
@@ -41,50 +53,44 @@ uv run generate.py
 uv run generate.py "https://example.com"
 ```
 
-### Full Options
-
-```bash
-uv run generate.py [URL] [--logo PATH] [--fill COLOR] [--bg COLOR] [--no-open]
-```
+### Options
 
 | Argument | Description |
 |---|---|
-| `URL` | URL or text for QR (optional, can be entered manually) |
-| `--logo` | Path to logo/image to overlay at center |
-| `--fill` | QR code color (default: black) |
-| `--bg` | Background color (default: white) |
-| `--no-open` | Don't auto-open the result file |
+| `URL` | URL or text for QR |
+| `--logo PATH` | Center overlay logo/image |
+| `--fill COLOR` | QR color (default: black) |
+| `--bg COLOR` | Background color (default: white) |
+| `--no-open` | Disable auto-open on completion |
 
 ### Examples
 
 ```bash
-# Black and white QR
+# Basic QR
 uv run generate.py "https://github.com"
 
-# Red QR on yellow background
-uv run generate.py "https://github.com" --fill red --bg yellow
+# Custom colors + logo
+uv run generate.py "https://github.com" --fill red --bg yellow --logo logo.png
 
-# QR with logo overlay
-uv run generate.py "https://github.com" --logo logo.png
-
-# QR without auto-open
-uv run generate.py "https://github.com" --no-open
+# Just logo, skip auto-open
+uv run generate.py "https://example.com" --logo logo.svg --no-open
 ```
 
-QR results are saved in the `output/` folder as PNG.
+Results saved to `output/` as PNG.
 
-## Project Structure
+## 📁 Structure
 
 ```
 qrcode-generator/
-├── generate.py      # Main entry point
-├── main.py          # Placeholder
-├── output/          # Generated QR output folder
-├── pyproject.toml   # Project config & dependencies
-├── uv.lock          # uv lock file
+├── generate.py       # Main entry point
+├── main.py           # Placeholder
+├── preview.png       # Preview image
+├── output/           # Generated QR files
+├── pyproject.toml    # Project config & deps
+├── uv.lock           # uv lock file
 └── README.md
 ```
 
-## License
+## 📄 License
 
 MIT
