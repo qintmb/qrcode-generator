@@ -5,4 +5,5 @@ description = "Auto generate QR code for free"
 requires-python = ">=3.11"
 dependencies = [
     "qrcode[pil]>=8.2",
+    "cairosvg>=2.7",
 ]

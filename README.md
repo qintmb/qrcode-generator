@@ -5,6 +5,8 @@ CLI tool to generate QR codes from URLs or text directly from your terminal. Bui
 ## Features
 
 - Generate QR from any URL or free text
+- Overlay logo/image at center (supports PNG, JPG, SVG)
+- High error correction (H) for reliable scanning with overlay
 - Customizable QR and background colors
 - Auto-open generated QR after creation
 - Interactive mode (run without arguments)
@@ -21,7 +23,7 @@ CLI tool to generate QR codes from URLs or text directly from your terminal. Bui
 uv sync
 ```
 
-This installs all dependencies (including `qrcode[pil]`).
+This installs all dependencies (including `qrcode[pil]` and `cairosvg` for SVG support).
 
 ## Usage
 
@@ -42,12 +44,13 @@ uv run generate.py "https://example.com"
 ### Full Options
 
 ```bash
-uv run generate.py [URL] [--fill COLOR] [--bg COLOR] [--no-open]
+uv run generate.py [URL] [--logo PATH] [--fill COLOR] [--bg COLOR] [--no-open]
 ```
 
 | Argument | Description |
 |---|---|
 | `URL` | URL or text for QR (optional, can be entered manually) |
+| `--logo` | Path to logo/image to overlay at center |
 | `--fill` | QR code color (default: black) |
 | `--bg` | Background color (default: white) |
 | `--no-open` | Don't auto-open the result file |
@@ -60,6 +63,9 @@ uv run generate.py "https://github.com"
 
 # Red QR on yellow background
 uv run generate.py "https://github.com" --fill red --bg yellow
+
+# QR with logo overlay
+uv run generate.py "https://github.com" --logo logo.png
 
 # QR without auto-open
 uv run generate.py "https://github.com" --no-open
